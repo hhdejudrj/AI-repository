@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>15 Бесплатных AI Презентаций</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Syne:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --bg: #f0ede6;
+  --ink: #1a1612;
+  --paper: #faf8f4;
+  --accent: #e8420a;
+  --accent2: #2563eb;
+  --accent3: #16a34a;
+  --muted: #8a8278;
+  --border: #d4cfc8;
+  --tag-bg: #1a1612;
+}
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: 'Syne', sans-serif;
+  min-height: 100vh;
+  cursor: default;
+}
+
+/* Grain texture */
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 100;
+  opacity: 0.035;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+}
+
+.header {
+  border-bottom: 2px solid var(--ink);
+  padding: 0 48px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 64px;
+  background: var(--paper);
+  position: sticky;
+  top: 0;
+  z-index: 50;
+}
+
+.header-logo {
+  font-family: 'Space Mono', monospace;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.header-logo .dot {
+  width: 8px;
+  height: 8px;
+  background: var(--accent);
+  border-radius: 50%;
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.4); opacity: 0.7; }
+}
+
+.header-nav {
+  font-family: 'Space Mono', monospace;
+  font-size: 11px;
+  color: var(--muted);
+  letter-spacing: 0.1em;
+}
+
+/* ===== HERO ===== */
+.hero {
+  padding: 72px 48px 56px;
+  border-bottom: 2px solid var(--ink);
+  background: var(--paper);
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-eyebrow {
+  font-family: 'Space Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 20px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.hero-eyebrow::before {
+  content: '';
+  display: block;
+  width: 32px;
+  height: 1px;
+  background: var(--muted);
+}
+
+.hero h1 {
+  font-size: clamp(52px, 8vw, 110px);
+  font-weight: 800;
+  line-height: 0.9;
+  letter-spacing: -0.02em;
+  margin-bottom: 32px;
+  max-width: 900px;
+}
+
+.hero h1 em {
+  font-style: italic;
+  font-weight: 400;
+  color: var(--accent);
+}
+
+.hero-sub {
+  display: flex;
+  align-items: flex-start;
+  gap: 48px;
+  flex-wrap: wrap;
+}
+
+.hero-desc {
+  font-size: 16px;
+  color: var(--muted);
+  line-height: 1.7;
+  max-width: 420px;
+  font-weight: 400;
+}
+
+.hero-stats {
+  display: flex;
+  gap: 32px;
+}
+
+.stat {
+  text-align: center;
+}
+
+.stat-num {
+  font-size: 36px;
+  font-weight: 800;
+  line-height: 1;
+  color: var(--ink);
+}
+
+.stat-label {
+  font-family: 'Space Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  color: var(--muted);
+  text-transform: uppercase;
+  margin-top: 4px;
+}
+
+
+.hero-deco {
+  position: absolute;
+  right: 48px;
+  top: 50%;
+  transform: translateY(-50%);
+  display: grid;
+  grid-template-columns: repeat(6, 20px);
+  grid-template-rows: repeat(6, 20px);
+  gap: 6px;
+  opacity: 0.12;
+}
+
+.hero-deco span {
+  width: 4px;
+  height: 4px;
+  background: var(--ink);
+  border-radius: 50%;
+  margin: auto;
+}
+
+/* ===== FILTERS ===== */
+.filters {
+  padding: 20px 48px;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--bg);
+  flex-wrap: wrap;
+}
+
+.filter-label {
+  font-family: 'Space Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-right: 8px;
+}
+
+.fbtn {
+  font-family: 'Space Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 0.05em;
+  padding: 6px 14px;
+  border: 1.5px solid var(--border);
+  border-radius: 3px;
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+  transition: all 0.15s;
+}
+
+.fbtn:hover { border-color: var(--ink); color: var(--ink); }
+
+.fbtn.on {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--paper);
+}
+
+/* ===== GRID ===== */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  border-top: 2px solid var(--ink);
+}
+
+@media (max-width: 900px) { .grid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 580px) { .grid { grid-template-columns: 1fr; } }
+
+/* ===== CARD ===== */
+.card {
+  display: block;
+  text-decoration: none;
+  color: inherit;
+  padding: 32px 28px;
+  border-right: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  position: relative;
+  background: var(--paper);
+  transition: background 0.2s;
+  overflow: hidden;
+}
+
+.card:nth-child(3n) { border-right: none; }
+
+.card:hover {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.card:hover .card-num { color: rgba(255,255,255,0.15); }
+.card:hover .card-name { color: var(--paper); }
+.card:hover .card-desc { color: rgba(255,255,255,0.55); }
+.card:hover .card-url { color: rgba(255,255,255,0.4); }
+.card:hover .feat { background: rgba(255,255,255,0.1); color: rgba(255,255,255,0.7); border-color: rgba(255,255,255,0.15); }
+.card:hover .card-icon { filter: invert(1); }
+.card:hover .arrow-box { background: var(--accent); border-color: var(--accent); }
+
+.card-num {
+  font-family: 'Space Mono', monospace;
+  font-size: 11px;
+  color: var(--border);
+  letter-spacing: 0.1em;
+  margin-bottom: 20px;
+  transition: color 0.2s;
+}
+
+.card-top-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+.card-icon {
+  font-size: 28px;
+  line-height: 1;
+  transition: filter 0.2s;
+}
+
+.arrow-box {
+  width: 30px;
+  height: 30px;
+  border: 1.5px solid var(--border);
+  border-radius: 3px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  color: var(--paper);
+  background: var(--ink);
+  transition: all 0.2s;
+  flex-shrink: 0;
+}
+
+.card-name {
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  margin-bottom: 8px;
+  transition: color 0.2s;
+  line-height: 1.1;
+}
+
+.card-desc {
+  font-size: 13px;
+  color: var(--muted);
+  line-height: 1.6;
+  margin-bottom: 20px;
+  font-weight: 400;
+  transition: color 0.2s;
+  min-height: 60px;
+}
+
+.card-url {
+  font-family: 'Space Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.05em;
+  color: var(--border);
+  margin-bottom: 16px;
+  transition: color 0.2s;
+}
+
+.feats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.feat {
+  font-family: 'Space Mono', monospace;
+  font-size: 9px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 4px 8px;
+  border: 1px solid var(--border);
+  border-radius: 2px;
+  color: var(--muted);
+  transition: all 0.2s;
+}
+
+/* FREE badge stripe */
+.free-stripe {
+  position: absolute;
+  top: 16px;
+  right: -20px;
+  background: var(--accent3);
+  color: white;
+  font-family: 'Space Mono', monospace;
+  font-size: 9px;
+  letter-spacing: 0.15em;
+  padding: 3px 28px;
+  transform: rotate(45deg);
+  font-weight: 700;
+}
+
+/* ===== FOOTER ===== */
+footer {
+  border-top: 2px solid var(--ink);
+  padding: 32px 48px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: var(--paper);
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.footer-text {
+  font-family: 'Space Mono', monospace;
+  font-size: 11px;
+  color: var(--muted);
+  letter-spacing: 0.05em;
+}
+
+.footer-mark {
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+/* ===== ANIMATIONS ===== */
+.card {
+  animation: fadeIn 0.4s ease both;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (max-width: 640px) {
+  .hero { padding: 48px 24px 40px; }
+  .header { padding: 0 24px; }
+  .filters { padding: 16px 24px; }
+  footer { padding: 24px; }
+  .hero-deco { display: none; }
+}
+</style>
+</head>
+<body>
+
+<!-- Header -->
+<header class="header">
+  <div class="header-logo">
+    <span class="dot"></span>
+    AI·SLIDES·FREE
+  </div>
+
+</header>
+
+<!-- Hero -->
+<section class="hero">
+  <div class="hero-deco" id="deco"></div>
+  <div class="hero-eyebrow">Подборка 2025 — только бесплатные</div>
+  <h1>15 <em>бесплатных</em><br>AI для слайдов</h1>
+  <div class="hero-sub">
+    <p class="hero-desc">Реальные инструменты с бесплатными планами, проверенные в 2025 году. Никаких платных ловушек — только то, что работает без карты.</p>
+    <div class="hero-stats">
+      <div class="stat">
+        <div class="stat-num">15</div>
+        <div class="stat-label">Инструментов</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">Бесплатные</div>
+        <div class="stat-label">Базовый план</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">ИИ</div>
+        <div class="stat-label">Актуально</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Filters -->
+<div class="filters">
+  <span class="filter-label">Фильтр →</span>
+  <button class="fbtn on" onclick="filter('all',this)">Все</button>
+  <button class="fbtn" onclick="filter('design',this)">Дизайн</button>
+  <button class="fbtn" onclick="filter('text',this)">Из текста</button>
+  <button class="fbtn" onclick="filter('pptx',this)">PPTX-экспорт</button>
+  <button class="fbtn" onclick="filter('research',this)">Исследование</button>
+  <button class="fbtn" onclick="filter('collab',this)">Команда</button>
+</div>
+
+<!-- Grid -->
+<div class="grid" id="grid"></div>
+
+<!-- Footer -->
+<footer>
+  <div class="footer-mark">AI·SLIDES</div>
+  <div class="footer-text">Все ссылки ведут на официальные сайты · Данные из открытых источников · 2025</div>
+</footer>
+
+<script>
+// Dot grid
+const deco = document.getElementById('deco');
+for (let i = 0; i < 36; i++) deco.innerHTML += '<span></span>';
+
+const tools = [
+  {
+    name: "Gamma",
+    url: "https://gamma.app",
+    icon: "⚡",
+    desc: "Самый популярный AI-инструмент. Из текста создаёт красивые презентации за секунды. 400 кредитов бесплатно навсегда.",
+    feats: ["Веб-формат", "PDF-экспорт", "400 кредитов"],
+    cats: ["design","pptx","text"]
+  },
+  {
+    name: "Canva AI",
+    url: "https://www.canva.com/create/ai-presentations/",
+    icon: "🎨",
+    desc: "Magic Design генерирует слайды из промпта. Тысячи шаблонов, экспорт в PPT и PDF. Magic Design — 10 раз бесплатно.",
+    feats: ["10 раз бесплатно", "PPT-экспорт", "Шаблоны"],
+    cats: ["design","pptx","collab"]
+  },
+  {
+    name: "SlidesAI",
+    url: "https://www.slidesai.io",
+    icon: "📊",
+    desc: "Плагин для Google Slides и PowerPoint. Вставляешь тему — AI строит слайды прямо внутри знакомого редактора.",
+    feats: ["Google Slides", "PowerPoint", "Плагин"],
+    cats: ["pptx","text","collab"]
+  },
+  {
+    name: "Simplified",
+    url: "https://simplified.com/ai-presentation-maker",
+    icon: "⚙️",
+    desc: "5 презентаций в месяц бесплатно. Использует GPT‑5.1, 10 000+ шаблонов, 6 форматов экспорта включая MP4.",
+    feats: ["5/мес бесплатно", "GPT-5.1", "MP4-экспорт"],
+    cats: ["design","pptx","text"]
+  },
+  {
+    name: "Slidesgo AI",
+    url: "https://slidesgo.com/ai/presentation-maker",
+    icon: "🖼️",
+    desc: "3 бесплатные презентации в месяц. 150+ шаблонов, совместимость с Google Slides и PowerPoint, скачивание в PPTX.",
+    feats: ["3/мес бесплатно", "PPTX-скачивание", "150+ шаблонов"],
+    cats: ["design","pptx","text"]
+  },
+  {
+    name: "MagicSlides",
+    url: "https://www.magicslides.app",
+    icon: "🪄",
+    desc: "Из YouTube, PDF или любого текста — презентация за 10 секунд. Один из самых быстрых инструментов.",
+    feats: ["YouTube→PPT", "PDF→PPT", "10 сек"],
+    cats: ["pptx","text","research"]
+  },
+  {
+    name: "Manus AI",
+    url: "https://manus.im",
+    icon: "🤖",
+    desc: "300 бесплатных кредитов в день. Сам исследует тему, тянет иконки и логотипы из интернета, создаёт полноценный дек.",
+    feats: ["300 кредитов/день", "Авто-исследование", "Веб-поиск"],
+    cats: ["research","design","text"]
+  },
+  {
+    name: "Kimi Slides",
+    url: "https://kimi.ai",
+    icon: "🌊",
+    desc: "Создаёт редактируемый контур слайдов перед генерацией. Можно менять структуру до того, как AI нарисует финальный дизайн.",
+    feats: ["Редакт. контур", "Живой рендер", "Бесплатно"],
+    cats: ["design","text"]
+  },
+  {
+    name: "Z.AI PPT",
+    url: "https://z.ai",
+    icon: "⚡",
+    desc: "Лучшая точность данных среди бесплатных. Строго следует промпту, использует актуальные источники. Полностью бесплатно.",
+    feats: ["Топ-точность", "Актуальные данные", "Бесплатно"],
+    cats: ["research","text","pptx"]
+  },
+  {
+    name: "Piktochart AI",
+    url: "https://piktochart.com/ai-presentation-maker/",
+    icon: "📈",
+    desc: "Специализируется на инфографике и визуализации данных. Одним кликом создаёт настраиваемый шаблон из промпта.",
+    feats: ["Инфографика", "Данные", "Одним кликом"],
+    cats: ["design","research"]
+  },
+  {
+    name: "Presentations.ai",
+    url: "https://www.presentations.ai",
+    icon: "🎯",
+    desc: "Бесплатно создаёт полноценные PPT из текстового промпта. Включает анимации и экспорт в PowerPoint-формат.",
+    feats: ["Бесплатно", "Анимации", "PPT-экспорт"],
+    cats: ["pptx","text","design"]
+  },
+  {
+    name: "Pitch",
+    url: "https://pitch.com",
+    icon: "🎤",
+    desc: "Бесплатный базовый план для одиночных пользователей. AI-ассистент, командная работа, запись видео-презентаций.",
+    feats: ["Бесплатный план", "AI-ассистент", "Видео"],
+    cats: ["collab","design"]
+  },
+  {
+    name: "Napkin AI",
+    url: "https://www.napkin.ai",
+    icon: "✏️",
+    desc: "Мгновенно превращает текст в визуальные схемы, диаграммы и инфографику. Идеален для бизнес-сторителлинга.",
+    feats: ["Текст→Визуал", "Схемы", "Бесплатно"],
+    cats: ["design","text","research"]
+  },
+  {
+    name: "Alai",
+    url: "https://getalai.com",
+    icon: "🔮",
+    desc: "4 варианта дизайна на каждый слайд — выбираешь лучший. Agent Mode правит презентацию по словесным командам.",
+    feats: ["4 варианта/слайд", "Agent Mode", "Бесплатный план"],
+    cats: ["design","text"]
+  },
+  {
+    name: "Chronicle",
+    url: "https://chroniclehq.com",
+    icon: "📖",
+    desc: "100 бесплатных токенов. Виджетный редактор, анимации на раскрытие, уникальный режим презентации с Deep Hover.",
+    feats: ["100 токенов", "Deep Hover", "Анимации"],
+    cats: ["design","collab"]
+  }
+];
+
+function filter(cat, btn) {
+  document.querySelectorAll('.fbtn').forEach(b => b.classList.remove('on'));
+  btn.classList.add('on');
+  const list = cat === 'all' ? tools : tools.filter(t => t.cats.includes(cat));
+  render(list);
+}
+
+function render(list) {
+  const g = document.getElementById('grid');
+  g.innerHTML = list.map((t, i) => `
+    <a href="${t.url}" target="_blank" rel="noopener" class="card" style="animation-delay:${i*0.04}s">
+      <div class="free-stripe">FREE</div>
+      <div class="card-num">${String(tools.indexOf(t)+1).padStart(2,'0')} / 15</div>
+      <div class="card-top-row">
+        <div class="card-icon">${t.icon}</div>
+        <div class="arrow-box">↗</div>
+      </div>
+      <div class="card-name">${t.name}</div>
+      <div class="card-url">${t.url.replace('https://','')}</div>
+      <div class="card-desc">${t.desc}</div>
+      <div class="feats">${t.feats.map(f=>`<span class="feat">${f}</span>`).join('')}</div>
+    </a>
+  `).join('');
+}
+
+render(tools);
+</script>
+</body>
+</html>
